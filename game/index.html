@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PRESS &amp; STRIKE — Three-Match Cup</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%231e293b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="1280" height="480"></canvas>
+
+  <div id="banner" aria-live="polite"></div>
+  <div id="paused">Paused — press P to resume</div>
+  <button id="btn-pause" title="Pause (P)">II</button>
+
+  <section id="screen-start" class="screen">
+    <h1>PRESS &amp; STRIKE</h1>
+    <p class="tagline">Three matches. One cup. Shape the move, then strike.</p>
+    <p class="brief">A complete 7v7 soccer game: pass to build the chance, press to win it
+    back, and watch the stamina tank — sprinting everywhere empties it. The panel prices
+    every shot live (chance quality, the far post, the pass chain), so the right decision
+    is always on screen. Beat Harbor Athletic, Ironworks United, and the Royal Comets,
+    picking one training card between matches. Level at ninety? Golden goal, then penalties.</p>
+    <div class="row">
+      <button id="btn-start" class="primary">Kick off the cup</button>
+      <button id="btn-howto">How to play</button>
+    </div>
+    <p class="keys">WASD / arrows move · X pass (tackle in defence) · C through ball (slide in defence) · hold SPACE to charge a shot, release to strike · SHIFT sprint · Q switch player · P pause</p>
+    <p id="best-score" class="best"></p>
+  </section>
+
+  <section id="screen-howto" class="screen">
+    <h2>How to play</h2>
+    <ul class="howto">
+      <li><b>Shape the move:</b> passes lead the runner and travel — move the ball before the press arrives. Five passes in a chain makes a goal a <i>team move</i> worth +50.</li>
+      <li><b>Read the chance:</b> the panel shows live chance quality and the dashed cone to both posts. Closer, wider, and keeper beaten means a bigger number. Hold <b>SPACE</b> to charge, aim with up/down, release to strike — the shot rises and dips.</li>
+      <li><b>Press with a plan:</b> in defence <b>X</b> tackles and <b>C</b> slides. Win it clean and the counter is on; slide and miss and you are out of the play. Your nearest defender auto-switches; <b>Q</b> switches by hand.</li>
+      <li><b>Stamina is a budget:</b> sprinting (<b>SHIFT</b>) drains the tank and a tired player is a slow one. The second presser only helps if the first is not chasing shadows.</li>
+      <li><b>The cup:</b> three matches against sides that press harder and finish better. Win and pick one of three training cards — engines, finishing boots, metronome passing, the wall, or second wind. Cards stack for the final.</li>
+      <li><b>Match rules:</b> throw-ins, corners, and goal kicks restart play; shots can hit the post; keepers save, parry, or get beaten. Ninety minutes on the clock, a half-time refresh, a golden goal if it is level — and penalties if even that cannot split you.</li>
+    </ul>
+    <p class="keys">Controls: WASD / arrows move · X pass / tackle · C through ball / slide · hold SPACE shoot · SHIFT sprint · Q switch · P or Esc pause · hold mouse to steer · touch joystick + buttons on phones. The yellow ring is your player; the dashed teal line is the pass on offer.</p>
+    <button id="btn-back" class="primary">Back</button>
+  </section>
+
+  <section id="screen-training" class="screen">
+    <h2 id="training-title">Won</h2>
+    <p id="training-sub" class="brief"></p>
+    <div id="offers"></div>
+  </section>
+
+  <section id="screen-over" class="screen">
+    <h2 id="over-title">Cup run over</h2>
+    <p id="over-text" class="brief"></p>
+    <div class="row">
+      <button id="btn-retry" class="primary">Retry this match</button>
+      <button id="btn-newcup">New cup</button>
+    </div>
+  </section>
+
+  <section id="screen-trophy" class="screen">
+    <h2>🏆 Cup lifted!</h2>
+    <p id="trophy-text" class="brief"></p>
+    <div class="row">
+      <button id="btn-endless" class="primary">Endless friendlies</button>
+      <button id="btn-again">New cup</button>
+    </div>
+  </section>
+
+  <div id="touch-controls">
+    <div id="stick"><div id="stick-knob"></div></div>
+    <div class="touch-btns">
+      <button id="btn-pass">PASS</button>
+      <button id="btn-through">THRU</button>
+      <button id="btn-shoot">SHOOT</button>
+      <button id="btn-sprint">SPRINT</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
